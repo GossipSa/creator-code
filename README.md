@@ -2,8 +2,16 @@
 
 Публичный реестр творческих проектов с поиском, заявлениями и модерируемыми обращениями.
 
-Сайт: https://creator-code-registry.patientcress6.chatgpt.site
+## GitHub Pages
 
-Общий серверный реестр использует Cloudflare D1 (`DB`) и вход через ChatGPT. `ADMIN_EMAIL` задаётся отдельно как секрет среды, никогда в репозитории. Миграция: `drizzle/0000_registry.sql`.
+- Source: Deploy from a branch, `main`, `/ (root)`.
+- Адрес после включения Pages: https://gossipsa.github.io/creator-code/
+- `index.html`, `style.css`, `app.js` — статический интерфейс с отдельной базой Supabase.
+- SQL-схема: `supabase/registry.sql`. Авторизация с email/паролем, RLS защищает частные заявления и административные операции. Администратор назначается по UUID подтвержденного пользователя в `registry_private.admins` через SQL Editor. Email-подтверждение и публичный URL авторизации настраиваются в Supabase Auth.
+- В публичном JS находится только общедоступный anon API key, без секретных сервисных ключей.
 
-`npm run build` собирает Worker, `npm run validate` проверяет артефакт. GitHub содержит копию исходного кода; публикация выполняется через ChatGPT Sites (не GitHub Pages).
+## Старая версия
+
+Первичная версия на ChatGPT Sites (отдельная D1, не синхронизируется с новой): https://creator-code-registry.patientcress6.chatgpt.site
+
+`worker/index.js` и `drizzle/0000_registry.sql` относятся к старой версии.
