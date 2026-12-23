@@ -1,17 +1,11 @@
 # Creator Code
 
-Публичный реестр творческих проектов с поиском, заявлениями и модерируемыми обращениями.
+Общедоступный реестр творческих проектов: без регистрации посетителей, с поиском, заявлениями и проверяемыми обращениями.
 
-## GitHub Pages
+Сайт: https://gossipsa.github.io/creator-code/
 
-- Source: Deploy from a branch, `main`, `/ (root)`.
-- Адрес после включения Pages: https://gossipsa.github.io/creator-code/
-- `index.html`, `style.css`, `app.js` — статический интерфейс с отдельной базой Supabase.
-- SQL-схема: `supabase/registry.sql`. Авторизация с email/паролем, RLS защищает частные заявления и административные операции. Администратор назначается по UUID подтвержденного пользователя в `registry_private.admins` через SQL Editor. Email-подтверждение и публичный URL авторизации настраиваются в Supabase Auth.
-- В публичном JS находится только общедоступный anon API key, без секретных сервисных ключей.
+GitHub Pages публикует `main`, `/ (root)`. `index.html`, `style.css`, `app.js` — статический интерфейс с общей базой Supabase.
 
-## Старая версия
+Миграции: `supabase/registry.sql`, `supabase/public_access.sql`. Публичные заявления и жалобы отправляются через ограниченную RPC. Жалобы до проверки недоступны публично. Владелец управляет через `#admin` с закрытым кодом; в базе хранится только хеш, код и хеш не входят в репозиторий. Публичный JS содержит только общедоступный anon API key, без секретных сервисных ключей.
 
-Первичная версия на ChatGPT Sites (отдельная D1, не синхронизируется с новой): https://creator-code-registry.patientcress6.chatgpt.site
-
-`worker/index.js` и `drizzle/0000_registry.sql` относятся к старой версии.
+Старый прототип на ChatGPT Sites имеет отдельную D1 и не синхронизируется с новой версией. `worker/index.js` и `drizzle/0000_registry.sql` относятся к нему.
