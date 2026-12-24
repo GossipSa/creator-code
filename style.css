@@ -23,3 +23,5 @@ body{background:radial-gradient(ellipse at 87% 2%,#71218c66 0,transparent 42%),r
 .stat span{font-size:13px;line-height:1.35;color:var(--muted)}
 .stats-quip{color:#c79bda;font-size:12px;margin:8px 0 0}
 @media(max-width:600px){.registry-stats{margin-top:24px;padding-top:13px}.stats-grid{gap:7px 14px}.stat strong{font-size:17px}.stat span{font-size:12px}}
+
+.anti-bypass{border-left:3px solid #f0a3ff;border-radius:6px;background:#a9439d1c;color:#f4c9ef;padding:11px 14px;margin:2px 0 15px;font-size:13px;line-height:1.55}.anti-bypass strong{display:block;color:#ffb5e8;font-size:14px;margin-bottom:3px}
